@@ -1,4 +1,4 @@
-import { Accordion, Box, Container, Grid, HStack, Span, Text } from "@chakra-ui/react"
+import { Accordion, Box, Container, HStack, Span, Stack, Text } from "@chakra-ui/react"
 import RedHeading from "../components/redHeading"
 
 interface training {
@@ -42,19 +42,20 @@ const trainings: training[] = [
 
 const Training = () => {
     return (
-        <Container maxW={{ base: "container.sm", md: "container.lg", lg: "container.xl" }}>
-            <RedHeading>Loisir et compétition</RedHeading>
-            <HStack>
-                <Box rounded="full" width={2} h={2} bgColor="brand.500" />
+        <Container maxW="3xl" >
+            <RedHeading mb={5}>Loisir et compétition</RedHeading>
+            <HStack mb={5}>
                 <Text>Le club propose un entrainement dans les disciplines suivantes</Text>
             </HStack>
-            <Accordion.Root collapsible defaultValue={["a"]}>
-                <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)" }} gap={5} mt={4}>
+            <Accordion.Root collapsible defaultValue={["a"]} >
+
+                <Stack>
 
                     {trainings.map(((t, k) => (
-                        <Accordion.Item key={k} value={t.value} p={5} border="1px solid" borderColor="brand.100" rounded="2xl" >
+                        <Accordion.Item key={k} value={t.value} p={5}  >
                             <Accordion.ItemTrigger>
-                                <Span flex="1">{t.title}</Span>
+                                <Box rounded="full" width={2} h={2} bgColor="brand.500" />
+                                <Span fontFamily="Strongbox, sans-serif" textTransform="uppercase" flex="1">{t.title}</Span>
                                 <Accordion.ItemIndicator />
                             </Accordion.ItemTrigger>
                             <Accordion.ItemContent>
@@ -62,7 +63,8 @@ const Training = () => {
                             </Accordion.ItemContent>
                         </Accordion.Item>
                     )))}
-                </Grid>
+
+                </Stack>
             </Accordion.Root>
         </Container>
     )

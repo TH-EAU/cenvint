@@ -38,7 +38,8 @@ const config = defineConfig({
                     100: { value: "#594545" }
                 },
                 lightTone: { value: "#E9E9E9" },
-                darkTone: { value: "#1C1C1C" }, // Fond de page
+                darkTone: { value: "#080808" }, // Fond de page
+                // darkTone: { value: "#1C1C1C" }, // Fond de page
                 panelTone: { value: "#262626" }, // Fond des blocs (cartes, onglets, accordéon)
                 emphasizedTone: { value: "#333333" }, // Séparations discrètes
                 mutedTone: { value: "#A3A3A3" }, // Texte secondaire

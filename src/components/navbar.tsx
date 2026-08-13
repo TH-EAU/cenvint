@@ -9,7 +9,7 @@ const navLinks = [
 
 export default function Navbar() {
     return (
-        <>
+        <Box as="nav" aria-label="Navigation principale">
             <HStack
                 zIndex={100}
                 position="fixed"
@@ -22,23 +22,23 @@ export default function Navbar() {
                 <Container maxW={{ base: "container.sm", md: "container.lg", lg: "container.xl" }}>
                     <HStack justify="space-between" align="center" position="absolute" gap={5} >
                         <Box backgroundColor="brand.500" p={2} rounded="xl">
-                            <Image h={{ base: 9, md: 10 }} top={{ base: 1, md: 0 }} w="auto" alt="logo" src="logo120.png" />
+                            <Image h={{ base: 9, md: 10 }} top={{ base: 1, md: 0 }} w="auto" alt="Cenvint Paris 13" src="logo120.png" />
                         </Box>
                         <HStack gap={8} display={{ base: "none", md: "flex" }}>
                             {navLinks.map(({ href, label }) => (
-                                <Link key={href} href={href} color="white" fontWeight="medium">{label}</Link>
+                                <Link key={href} href={href} fontFamily="Strongbox, sans-serif" color="white" fontWeight="medium">{label}</Link>
                             ))}
                         </HStack>
                     </HStack>
                 </Container>
             </HStack >
             <Box zIndex={100} position="fixed" bottom={0} w="full" p={5} display={{ base: "block", md: "none" }} >
-                <HStack backdropFilter="blur(5px)" bgColor="brand.10" fontSize={12} justify="space-between" p={5} rounded='xl' border="1px solid" borderColor="brand.500" color="white" w="full" >
+                <HStack backdropFilter="blur(5px)" bgColor="brand.500" fontSize={12} justify="space-between" p={5} rounded='xl' border="1px solid" borderColor="brand.500" color="white" w="full" >
                     {navLinks.map(({ href, label }) => (
-                        <Link key={href} href={href} color="white">{label}</Link>
+                        <Link fontFamily="Strongbox, sans-serif" key={href} href={href} color="white">{label}</Link>
                     ))}
                 </HStack>
             </Box>
-        </>
+        </Box>
     )
 }

@@ -1,0 +1,18 @@
+# Cenvint Paris 13
+
+> Club de boxe pieds-poings (Kick-Boxing, K-1, Full-Contact, Savate Boxe Française, Muay Thaï, Boxe anglaise) fondé en 1987 par Philippe Magnol, dans le 13e arrondissement de Paris.
+
+Cenvint Paris 13 propose 10 cours par semaine pour enfants (dès 5 ans), adolescents et adultes, tous niveaux (loisir et compétition). Le club a formé de nombreux champions régionaux, nationaux, européens et mondiaux, et a reçu le trophée d'Eragny (2004 et 2005) du meilleur club enfant de Full-Contact. Il organise également des évènements de boxe pieds-poings de grande ampleur à Paris (jusqu'à plus de 3000 personnes).
+
+## Informations pratiques
+
+- Adresse principale : 5 Rue Eugène Oudiné, 75013 Paris (cours également dispensés au 66 Avenue d'Ivry et au 9 Rue de la Croix Jarry, 75013 Paris)
+- Téléphone : +33 7 62 14 43 80
+- Email : philippe.magnol@icloud.com
+- Disciplines enseignées : Kick-Boxing, K-1, Full-Contact, Savate Boxe Française, Muay Thaï, Boxe anglaise
+- Public : enfants (5-18 ans), adolescents, adultes — tous niveaux, loisir et compétition
+- Tarifs : 1er cours d'essai gratuit, puis 10€ le cours d'essai ; 300€/an pour les 5-18 ans, 430€/an pour les adultes (+ 30€ de frais d'inscription dans les deux cas)
+
+## Site
+
+- [Cenvint Paris 13](https://th-eau.github.io/cenvint/) : page unique présentant le club, ses horaires détaillés par public (adultes / adolescents / enfants) et par jour de la semaine, les tarifs et les moyens de contact.

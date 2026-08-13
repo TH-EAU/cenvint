@@ -1,5 +1,5 @@
-import { Card, Container, Grid, Heading, Image, Link, Stack, Tabs, Text } from "@chakra-ui/react"
-import { FaMapMarkerAlt } from "react-icons/fa"
+import { Box, Card, Container, Grid, Heading, HStack, Image, Link, Stack, StackSeparator, Tabs, Text } from "@chakra-ui/react"
+import { FaClock, FaMapMarkerAlt } from "react-icons/fa"
 import RedHeading from "../components/redHeading"
 
 interface Slot {
@@ -114,12 +114,12 @@ const childCourses: Courses = {
 }
 
 const days: { key: keyof Courses, label: string, photo: string }[] = [
-    { key: "lundi", label: "Lundi", photo: "/lundi.png" },
-    { key: "mardi", label: "Mardi", photo: "/mardi.jpeg" },
-    { key: "mercredi", label: "Mercredi", photo: "/mercredi.jpeg" },
-    { key: "jeudi", label: "Jeudi", photo: "/jeudi.jpeg" },
-    { key: "vendredi", label: "Vendredi", photo: "/vendredi.png" },
-    { key: "samedi", label: "Samedi", photo: "/samedi.jpeg" },
+    { key: "lundi", label: "Lundi", photo: "lundi.png" },
+    { key: "mardi", label: "Mardi", photo: "mardi.jpeg" },
+    { key: "mercredi", label: "Mercredi", photo: "mercredi.jpeg" },
+    { key: "jeudi", label: "Jeudi", photo: "jeudi.jpeg" },
+    { key: "vendredi", label: "Vendredi", photo: "vendredi.png" },
+    { key: "samedi", label: "Samedi", photo: "samedi.jpeg" },
 ]
 
 const googleMapsUrl = (address: string) =>
@@ -127,23 +127,23 @@ const googleMapsUrl = (address: string) =>
 
 const Course = () => {
     return (
-        <Container id="horaire" scrollMarginTop="100px" maxW={{ base: "container.sm", md: "container.lg", lg: "container.xl" }}>
-            <RedHeading>10 Cours par semaines - Multi-Boxe Enfants et Adulte</RedHeading>
-            <Text>
+        <Container id="horaire" scrollMarginTop="100px" maxW="3xl">
+            <RedHeading mb={8}>10 Cours par semaines - Multi-Boxe Enfants et Adulte</RedHeading>
+            <Text mb={8}>
                 Cenvint Paris 13 compte 10 cours par semaines ouverts au loisir et compétiteurs adultes et deux cours enfants par chaques sections d'âge (5-10ans, 10-14ans, 14-18ans), toutes sections sportives confondues et continue de drainer des populations issues de tous milieux sociaux et de toutes origines, dès l’âge de 5 ans, garçons et filles, hommes et femmes.
             </Text>
-            <Tabs.Root variant="plain" defaultValue="adult">
-                <Tabs.List bg="bg.panel" p={1} rounded="full" gap={1} display="inline-flex" mt={4}>
-                    <Tabs.Trigger value="adult" px={5} rounded="full" color="fg.muted" _selected={{ color: "white" }}>
+            <Tabs.Root variant="plain" fitted defaultValue="adult" >
+                <Tabs.List bg="bg.panel" p={1} gap={1} w="full" mt={4}>
+                    <Tabs.Trigger value="adult" px={5} fontFamily="Strongbox, sans-serif" color="fg.muted" _selected={{ color: "white" }}>
                         Adultes
                     </Tabs.Trigger>
-                    <Tabs.Trigger value="teenager" px={5} rounded="full" color="fg.muted" _selected={{ color: "white" }}>
+                    <Tabs.Trigger value="teenager" fontFamily="Strongbox, sans-serif" px={5} color="fg.muted" _selected={{ color: "white" }}>
                         Adolescents
                     </Tabs.Trigger>
-                    <Tabs.Trigger value="child" px={5} rounded="full" color="fg.muted" _selected={{ color: "white" }}>
+                    <Tabs.Trigger value="child" fontFamily="Strongbox, sans-serif" px={5} color="fg.muted" _selected={{ color: "white" }}>
                         Enfants
                     </Tabs.Trigger>
-                    <Tabs.Indicator bgColor="brand.500" rounded="full" />
+                    <Tabs.Indicator bgColor="brand.500" rounded="none" />
                 </Tabs.List>
                 <Tabs.Content value="adult"><CourseGrid courses={adultCourses} /></Tabs.Content>
                 <Tabs.Content value="teenager"><CourseGrid courses={teenagerCourses} /></Tabs.Content>
@@ -160,19 +160,41 @@ const CourseGrid: React.FC<{ courses: Courses }> = ({ courses }) => {
     const activeDays = days.filter(({ key }) => courses[key].length > 0)
 
     return (
-        <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)", lg: "repeat(3, 1fr)" }} gap={4} mt={4}>
+        <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)", lg: "repeat(2, 1fr)" }} gap={{ base: 6, md: 8 }} mt={{ base: 8, md: 10 }}>
             {activeDays.map(({ key, label, photo }) => (
-                <Card.Root key={key} variant="subtle" overflow="hidden">
-                    <Image src={photo} alt={`Séance du ${label} au club Cenvint`} h={100} w="full" objectFit="cover" />
-                    <Card.Body gap={2} p={4}>
-                        <Heading size="sm" color="brand.500">{label}</Heading>
-                        <Stack gap={2}>
+                <Card.Root
+                    key={key}
+                    bg="bg.panel"
+                    rounded="none"
+                    border="2px solid"
+                    borderColor="brand.100"
+                    overflow="hidden"
+                    transition="all 0.2s ease"
+                    _hover={{ transform: "translateY(-4px)", boxShadow: "xl" }}
+                >
+                    <Image src={photo} alt={`Séance du ${label} au club Cenvint`} loading="lazy" h={{ base: 36, md: 40 }} w="full" objectFit="cover" />
+                    <Card.Body gap={5} p={6} bg="black">
+                        <HStack gap={3}>
+                            <Box w="3px" h={5} bgColor="brand.500" rounded="full" />
+                            <Heading size="md" fontFamily="Strongbox, sans-serif"> {label}</Heading>
+                        </HStack>
+                        <Stack gap={4} separator={<StackSeparator borderColor="border.muted" />}>
                             {courses[key].map((c, i) => (
-                                <Stack key={i} gap={1}>
-                                    {c.slots.map((s, y) => (
-                                        <Text key={y} fontSize="sm"><Text as="span" fontWeight="bold">{s.start}-{s.end}</Text> : {s.description}</Text>
-                                    ))}
-                                    <Link href={googleMapsUrl(c.place)} target="_blank" rel="noopener noreferrer" color="fg.muted" fontSize="xs" display="inline-flex" alignItems="center" gap={1}>
+                                <Stack key={i} gap={2}>
+                                    <Stack gap={1.5}>
+                                        {c.slots.map((s, y) => (
+                                            <HStack key={y} gap={2} align="flex-start" fontSize="sm">
+                                                <Box mt="3px" flexShrink={0}>
+                                                    <FaClock size={12} />
+                                                </Box>
+                                                <Text>
+                                                    <Text as="span" fontWeight="bold">{s.start}-{s.end}</Text>
+                                                    <Text as="span" color="fg.muted"> · {s.description}</Text>
+                                                </Text>
+                                            </HStack>
+                                        ))}
+                                    </Stack>
+                                    <Link href={googleMapsUrl(c.place)} target="_blank" rel="noopener noreferrer" color="fg.muted" fontSize="xs" display="inline-flex" alignItems="center" gap={1.5} _hover={{ color: "brand.500" }}>
                                         <FaMapMarkerAlt /> {c.place}
                                     </Link>
                                 </Stack>
