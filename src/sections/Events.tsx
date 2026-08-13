@@ -1,4 +1,4 @@
-import { Box, Container, Highlight, Stack, Text } from "@chakra-ui/react";
+import { Box, Container, Highlight, Text } from "@chakra-ui/react";
 import RedHeading from "../components/redHeading";
 import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
 import 'leaflet/dist/leaflet.css';
@@ -6,15 +6,15 @@ import 'leaflet/dist/leaflet.css';
 export default function Events() {
     return (
         <>
-            <Container>
+            <Container maxW={{ base: "container.sm", md: "container.lg", lg: "container.xl" }}>
                 <RedHeading >Le club Cenvint</RedHeading>
-                <Text>
+                <Text fontSize={{ base: 14, md: 16 }}>
                     <Highlight query={["Cenvint Paris 13", "Philippe Magnol", "Kick- Boxing", "K-1", "Full-Contact", "Savate-Boxe Française"]} styles={{ py: '1', fontWeight: 'bold' }}>
                         L’association organise et co-organise un à plusieurs évènements de haut niveau chaque année, dans les différentes disciplines proposées. Au niveau évènementiel en sports « pieds-poings », Cenvint Paris 13 est l’association organisant les plus gros évènements en la matière à Paris, réunissant jusqu’à plus de 3000 personnes avec comme outils de promotion la notoriété d’organisateurs d’évènements de qualité, des bandes annonces visibles sur internet et sur SPORT+, ainsi que la distribution de flyers etl’affichage, ainsi que 3 diffusions sur SPORT+.
                     </Highlight>
                 </Text>
             </Container >
-            <Box h={200}>
+            <Box h={{ base: 200, md: 380, lg: 460 }} mt={4}>
 
                 <MapContainer
                     center={[31, -32]}

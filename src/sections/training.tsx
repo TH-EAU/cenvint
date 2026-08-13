@@ -1,4 +1,4 @@
-import { Accordion, AccordionItem, Box, Container, HStack, Span, Stack, Text } from "@chakra-ui/react"
+import { Accordion, Box, Container, Grid, HStack, Span, Text } from "@chakra-ui/react"
 import RedHeading from "../components/redHeading"
 
 interface training {
@@ -42,14 +42,14 @@ const trainings: training[] = [
 
 const Training = () => {
     return (
-        <Container>
+        <Container maxW={{ base: "container.sm", md: "container.lg", lg: "container.xl" }}>
             <RedHeading>Loisir et compétition</RedHeading>
             <HStack>
                 <Box rounded="full" width={2} h={2} bgColor="brand.500" />
                 <Text>Le club propose un entrainement dans les disciplines suivantes</Text>
             </HStack>
             <Accordion.Root collapsible defaultValue={["a"]}>
-                <Stack gap={5} >
+                <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)" }} gap={5} mt={4}>
 
                     {trainings.map(((t, k) => (
                         <Accordion.Item key={k} value={t.value} p={5} border="1px solid" borderColor="brand.100" rounded="2xl" >
@@ -62,7 +62,7 @@ const Training = () => {
                             </Accordion.ItemContent>
                         </Accordion.Item>
                     )))}
-                </Stack>
+                </Grid>
             </Accordion.Root>
         </Container>
     )

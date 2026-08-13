@@ -1,4 +1,5 @@
-import { Container, Stack, Tabs, TabsContent, Text, Timeline } from "@chakra-ui/react"
+import { Card, Container, Grid, Heading, Image, Link, Stack, Tabs, Text } from "@chakra-ui/react"
+import { FaMapMarkerAlt } from "react-icons/fa"
 import RedHeading from "../components/redHeading"
 
 interface Slot {
@@ -112,29 +113,41 @@ const childCourses: Courses = {
     }]
 }
 
+const days: { key: keyof Courses, label: string, photo: string }[] = [
+    { key: "lundi", label: "Lundi", photo: "/lundi.png" },
+    { key: "mardi", label: "Mardi", photo: "/mardi.jpeg" },
+    { key: "mercredi", label: "Mercredi", photo: "/mercredi.jpeg" },
+    { key: "jeudi", label: "Jeudi", photo: "/jeudi.jpeg" },
+    { key: "vendredi", label: "Vendredi", photo: "/vendredi.png" },
+    { key: "samedi", label: "Samedi", photo: "/samedi.jpeg" },
+]
+
+const googleMapsUrl = (address: string) =>
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
+
 const Course = () => {
     return (
-        <Container>
+        <Container id="horaire" scrollMarginTop="100px" maxW={{ base: "container.sm", md: "container.lg", lg: "container.xl" }}>
             <RedHeading>10 Cours par semaines - Multi-Boxe Enfants et Adulte</RedHeading>
             <Text>
-                Cenvint Paris 13 compte 10 cours par semaines ouverts au loisir et compétiteurs adultes et deux cours enfants par chaques sections d'âge (5-10ans, 10-14ans, 14-18ans), toutes sections sportives confondues et continue de drainer des populations issues de tous milieux sociaux et de toutes origines, dès l’âge de 5 ans, garçons et filles, hommes et femmes.
+                Cenvint Paris 13 compte 10 cours par semaines ouverts au loisir et compétiteurs adultes et deux cours enfants par chaques sections d'âge (5-10ans, 10-14ans, 14-18ans), toutes sections sportives confondues et continue de drainer des populations issues de tous milieux sociaux et de toutes origines, dès l’âge de 5 ans, garçons et filles, hommes et femmes.
             </Text>
             <Tabs.Root variant="plain" defaultValue="adult">
-                <Tabs.List >
-                    <Tabs.Trigger value="adult">
+                <Tabs.List bg="bg.panel" p={1} rounded="full" gap={1} display="inline-flex" mt={4}>
+                    <Tabs.Trigger value="adult" px={5} rounded="full" color="fg.muted" _selected={{ color: "white" }}>
                         Adultes
                     </Tabs.Trigger>
-                    <Tabs.Trigger value="teenager">
+                    <Tabs.Trigger value="teenager" px={5} rounded="full" color="fg.muted" _selected={{ color: "white" }}>
                         Adolescents
                     </Tabs.Trigger>
-                    <Tabs.Trigger value="child">
+                    <Tabs.Trigger value="child" px={5} rounded="full" color="fg.muted" _selected={{ color: "white" }}>
                         Enfants
                     </Tabs.Trigger>
-                    <Tabs.Indicator bgColor="brand.500" rounded="l2" />
+                    <Tabs.Indicator bgColor="brand.500" rounded="full" />
                 </Tabs.List>
-                <Tabs.Content value="adult"><TimelineCourse courses={adultCourses} /></Tabs.Content>
-                <Tabs.Content value="teenager"><TimelineCourse courses={teenagerCourses} /></Tabs.Content>
-                <Tabs.Content value="child"><TimelineCourse courses={childCourses} /></Tabs.Content>
+                <Tabs.Content value="adult"><CourseGrid courses={adultCourses} /></Tabs.Content>
+                <Tabs.Content value="teenager"><CourseGrid courses={teenagerCourses} /></Tabs.Content>
+                <Tabs.Content value="child"><CourseGrid courses={childCourses} /></Tabs.Content>
             </Tabs.Root>
 
         </Container>
@@ -143,40 +156,31 @@ const Course = () => {
 
 export default Course
 
+const CourseGrid: React.FC<{ courses: Courses }> = ({ courses }) => {
+    const activeDays = days.filter(({ key }) => courses[key].length > 0)
 
-const days: { key: keyof Courses, label: string }[] = [
-    { key: "lundi", label: "Lundi" },
-    { key: "mardi", label: "Mardi" },
-    { key: "mercredi", label: "Mercredi" },
-    { key: "jeudi", label: "Jeudi" },
-    { key: "vendredi", label: "Vendredi" },
-    { key: "samedi", label: "Samedi" },
-]
-
-const TimelineCourse: React.FC<{ courses: Courses }> = ({ courses }) => {
     return (
-        <Timeline.Root size="sm" >
-            {days.map(({ key, label }) => (
-                <Timeline.Item key={key}>
-                    <Timeline.Connector>
-                        <Timeline.Separator borderColor="brand.500" />
-                        <Timeline.Indicator border="4px solid" borderColor="darkTone" outline="none" bg="brand.500" />
-                    </Timeline.Connector>
-                    <Timeline.Content>
-                        <Timeline.Title>{label}</Timeline.Title>
-                        <Timeline.Description color="white">
+        <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)", lg: "repeat(3, 1fr)" }} gap={4} mt={4}>
+            {activeDays.map(({ key, label, photo }) => (
+                <Card.Root key={key} variant="subtle" overflow="hidden">
+                    <Image src={photo} alt={`Séance du ${label} au club Cenvint`} h={100} w="full" objectFit="cover" />
+                    <Card.Body gap={2} p={4}>
+                        <Heading size="sm" color="brand.500">{label}</Heading>
+                        <Stack gap={2}>
                             {courses[key].map((c, i) => (
-                                <Stack key={i}>
+                                <Stack key={i} gap={1}>
                                     {c.slots.map((s, y) => (
-                                        <Text key={y}>{s.start}-{s.end} : {s.description}</Text>
+                                        <Text key={y} fontSize="sm"><Text as="span" fontWeight="bold">{s.start}-{s.end}</Text> : {s.description}</Text>
                                     ))}
-                                    <Text>{c.place}</Text>
+                                    <Link href={googleMapsUrl(c.place)} target="_blank" rel="noopener noreferrer" color="fg.muted" fontSize="xs" display="inline-flex" alignItems="center" gap={1}>
+                                        <FaMapMarkerAlt /> {c.place}
+                                    </Link>
                                 </Stack>
                             ))}
-                        </Timeline.Description>
-                    </Timeline.Content>
-                </Timeline.Item>
+                        </Stack>
+                    </Card.Body>
+                </Card.Root>
             ))}
-        </Timeline.Root>
+        </Grid>
     )
 }

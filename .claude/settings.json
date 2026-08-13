@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bunx --bun playwright install chromium)",
+      "Bash(npx --yes playwright@1.62.1 install chromium)",
+      "Bash(node --experimental-vm-modules \"C:/Users/theau/AppData/Local/Temp/claude/e--Projects-centvint/1ac5e343-39de-4029-91ca-d440c087c354/scratchpad/screenshot.mjs\")",
+      "Bash(npm install *)"
+    ]
+  }
+}
